@@ -16,7 +16,7 @@
           }
         }
       }
-    }
+    },
 
     "many": {
       "configs_repo": "ACCESS-NRI/access-om3-configs",
