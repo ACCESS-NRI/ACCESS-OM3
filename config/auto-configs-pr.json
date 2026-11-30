@@ -5,7 +5,7 @@
     "default": {
       "configs_repo": "ACCESS-NRI/access-om3-configs",
       "configs": {
-        "dev-MC_100km_jra_ryf": {
+        "dev-MC_25km_jra_iaf": {
           "checks": {
             "repro": true
           }
@@ -15,12 +15,17 @@
             "repro": true
           }
         },
-        "dev-MC_25km_jra_ryf": {
+        "dev-MCW_100km_era_iaf": {
           "checks": {
             "repro": true
           }
         },
-        "dev-MCW_100km_era_iaf": {
+        "dev-MC_panan4km_jra_iaf+isf": {
+          "checks": {
+            "repro": true
+          }
+        },
+        "M_regional_template": {
           "checks": {
             "repro": true
           }
