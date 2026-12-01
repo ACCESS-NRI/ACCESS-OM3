@@ -35,8 +35,8 @@ spack:
       require:
       - '@2026.11.000'
       - +mom6_solo
-      - fflags="-march=sapphirerapids -mtune=sapphirerapids -unroll -mllvm -inline-threshold=2000"
-      - cflags="-march=sapphirerapids -mtune=sapphirerapids -unroll -mllvm -inline-threshold=2000"
+      - fflags="-march=sapphirerapids -mtune=sapphirerapids -unroll -mllvm -inline-threshold=2000 -qopt-zmm-usage=high -vec-threshold0"
+      - cflags="-march=sapphirerapids -mtune=sapphirerapids -unroll -mllvm -inline-threshold=2000 -qopt-zmm-usage=high -vec-threshold0"
     access-ww3:
       require:
       - '@2026.03.002'
