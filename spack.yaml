@@ -33,7 +33,7 @@ spack:
       - cflags="-march=sapphirerapids -mtune=sapphirerapids -unroll"
     access-mom6:
       require:
-      - '@2026.11.000'
+      - '@git.5ff7b2292e2f6c9ca9d4df0365f248a68b2c2198=2026.11.000'  # On branch 1883-ice-drag-implicit
       - +mom6_solo
       - fflags="-march=sapphirerapids -mtune=sapphirerapids -unroll"
       - cflags="-march=sapphirerapids -mtune=sapphirerapids -unroll"
@@ -42,7 +42,7 @@ spack:
       - '@2026.03.002'
     access3-share:
       require:
-      - '@git.704802e3dea071fa02d5b260366561318eb1d48a=2026.03.004'  # On branch 1883-iostress
+      - '@git.b11003b8ad8b841103f4048237f1d0142298514d=2026.03.004'  # On branch 1883-iostress
       - fflags="-march=sapphirerapids -mtune=sapphirerapids -unroll"
       - cflags="-march=sapphirerapids -mtune=sapphirerapids -unroll"
     access-generic-tracers:
