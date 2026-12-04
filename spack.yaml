@@ -33,7 +33,7 @@ spack:
       - cflags="-march=sapphirerapids -mtune=sapphirerapids -unroll"
     access-mom6:
       require:
-      - '@git.ac9a80298ab06fa569e228f92b6d56ae08115238'
+      - '@git.66237285f2264875dad946c51a620e1bdacab0fe'
       - +mom6_solo
       - fflags="-march=sapphirerapids -mtune=sapphirerapids -unroll -mllvm -inline-threshold=2000 -qopt-zmm-usage=high -vec-threshold0"
       - cflags="-march=sapphirerapids -mtune=sapphirerapids -unroll -mllvm -inline-threshold=2000 -qopt-zmm-usage=high -vec-threshold0"
