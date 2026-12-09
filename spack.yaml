@@ -33,7 +33,7 @@ spack:
       - cflags="-march=sapphirerapids -mtune=sapphirerapids -unroll"
     access-mom6:
       require:
-      - '@git.f808d6c1da4171444964013ae724c2d06566730e=2026.11.000'  # On branch 1883-ice-drag-implicit
+      - '@git.c9d3793a3653747a46f026f1d9d24e72cd9ea58d=2026.11.000'  # On branch 1883-ice-drag-implicit
       - +mom6_solo
       - fflags="-march=sapphirerapids -mtune=sapphirerapids -unroll"
       - cflags="-march=sapphirerapids -mtune=sapphirerapids -unroll"
