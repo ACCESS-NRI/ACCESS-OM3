@@ -12,58 +12,73 @@ spack:
   # _spack-version and _custom-scopes inform the branch of spack to use, and custom scopes if applicable, respectively
   - _spack-version: ['1.1']
   # Release database provenance information - packages for inclusion into the database, and packages just for injection into the modules
-  - _provenance: [access-cice, access-mom6, access-ww3, access3, access3-share, access-generic-tracers, access-mocsy]
+  - _provenance: [access-cice, access-mom6, access3, access3-share, access-generic-tracers, access-mocsy]
   - _injection: []
   specs:
   - access-om3
+  # Everything is built with NVHPC; MOM6 is offloaded to the GPU
+  toolchains:
+    nvhpc_all:
+    - spec: '%c=nvhpc@26.5'
+      when: '%c'
+    - spec: '%cxx=nvhpc@26.5'
+      when: '%cxx'
+    - spec: '%fortran=nvhpc@26.5'
+      when: '%fortran'
   packages:
     # Main Dependencies
     access3:
       require:
       - '@2026.03.004'
-      - configurations=MOM6,MOM6-CICE6,MOM6-CICE6-WW3
-      - +ipo
-      - fflags="-march=sapphirerapids -mtune=sapphirerapids -unroll"
-      - cflags="-march=sapphirerapids -mtune=sapphirerapids -unroll"
+      - configurations=MOM6,MOM6-CICE6
+      - '%nvhpc_all'
+      - fflags="-Munroll"
+      - cflags="-Munroll"
     access-cice:
       require:
       - '@CICE6.6.3-2026.11.0'
       - io_type=PIO
-      - fflags="-march=sapphirerapids -mtune=sapphirerapids -unroll"
-      - cflags="-march=sapphirerapids -mtune=sapphirerapids -unroll"
+      - '%nvhpc_all'
+      - fflags="-Munroll"
+      - cflags="-Munroll"
     access-mom6:
       require:
-      - '@2026.11.000'
+      - '@dev-gpu'
       - +mom6_solo
-      - fflags="-march=sapphirerapids -mtune=sapphirerapids -unroll"
-      - cflags="-march=sapphirerapids -mtune=sapphirerapids -unroll"
-    access-ww3:
-      require:
-      - '@2026.03.002'
+      - +openmp_offload offload_mem_model=separate offload_cc=70,80,90
+      - '%nvhpc_all'
+      - build_type=RelWithDebInfo
+      # -O4 avoids an nvfortran crash; it re-enables vectorization and FMA, so these go after it
+      - fflags="-Kieee -O4 -Mnofma -Mnovect -mno-fma"
     access3-share:
       require:
       - '@2026.03.004'
-      - fflags="-march=sapphirerapids -mtune=sapphirerapids -unroll"
-      - cflags="-march=sapphirerapids -mtune=sapphirerapids -unroll"
+      - '%nvhpc_all'
+      - fflags="-Munroll"
+      - cflags="-Munroll"
     access-generic-tracers:
       require:
       - '@2026.10.000'
-      - fflags="-march=sapphirerapids -mtune=sapphirerapids -unroll"
+      - '%nvhpc_all'
+      - fflags="-Munroll"
     access-mocsy:
       require:
       - '@2025.07.002'
-      - fflags="-march=sapphirerapids -mtune=sapphirerapids -unroll"
-      - cflags="-march=sapphirerapids -mtune=sapphirerapids -unroll"
+      - '%nvhpc_all'
+      - fflags="-Munroll"
+      - cflags="-Munroll"
     # Other Dependencies
     esmf:
       require:
       - '@8.9.1'
-      - fflags="-march=sapphirerapids -mtune=sapphirerapids -unroll -traceback"
-      - cflags="-march=sapphirerapids -mtune=sapphirerapids -unroll -fno-omit-frame-pointer"
-      - cxxflags="-march=sapphirerapids -mtune=sapphirerapids -unroll -fno-omit-frame-pointer"
+      - '%nvhpc_all'
+      - fflags="-Munroll -traceback"
+      - cflags="-Munroll -fno-omit-frame-pointer"
+      - cxxflags="-Munroll -fno-omit-frame-pointer"
     parallelio:
       require:
       - '@2.6.8'
+      - '%nvhpc_all'
       - fflags="-g -traceback"
       - cflags="-g -fno-omit-frame-pointer"
       - cxxflags="-g -fno-omit-frame-pointer"
@@ -71,36 +86,36 @@ spack:
       require:
       - '@4.9.3'
       - build_system=cmake build_type=RelWithDebInfo
+      - '%nvhpc_all'
+    hdf5:
+      require:
+      - '%nvhpc_all'
     netcdf-fortran:
       require:
       - '@4.6.2'
+      - '%nvhpc_all'
     fms:
       require:
-      - '@2026.01.01'
-      - +yaml
-      - fflags="-march=sapphirerapids -mtune=sapphirerapids -unroll"
-      - cflags="-march=sapphirerapids -mtune=sapphirerapids -unroll"
+      - '@git.44edc8db82f58b936b1340e491f873768dfc136b=2026.02'
+      - '%nvhpc_all'
+      - build_type=Debug
+      - fflags="-traceback -mp=gpu -acc=gpu -gpu=mem:separate,cc70,cc80,cc90 -Mnofma -Mnovect -mno-fma -O1"
+      - cflags="-O1"
       - cppflags="-DMAXFIELDMETHODS_=600"
     openmpi:
       require:
-      - '@4.1.7'
+      - '@5.0.8 %nvhpc@26.5'
     fortranxml:
       require:
       - '@4.1.2'
+      - '%nvhpc_all'
     python:
       require:
-      - '@3.12.13'
-      - target=x86_64   # force spack to use the system python install
+      - '@3.11.7'   # force spack to use the system python install
     # Compilers
-    c:
-      require:
-      - intel-oneapi-compilers@2025.2.0
-    cxx:
-      require:
-      - intel-oneapi-compilers@2025.2.0
     fortran:
       require:
-      - intel-oneapi-compilers@2025.2.0
+      - nvhpc@26.5
 
     all:
       prefer:
@@ -108,8 +123,9 @@ spack:
   view: true
   concretizer:
     unify: true
+    compiler_mixing: true
   repos:
     access_spack_packages:
       git: https://github.com/ACCESS-NRI/access-spack-packages.git
-      tag: 2026.11.005
+      tag: 2026.12.001
       destination: $env/package-repos/access-spack-packages
