@@ -83,7 +83,7 @@ spack:
       - cppflags="-DMAXFIELDMETHODS_=600"
     openmpi:
       require:
-      - '@4.1.7'
+      - '@5.0.8'
     fortranxml:
       require:
       - '@4.1.2'
@@ -111,5 +111,5 @@ spack:
   repos:
     access_spack_packages:
       git: https://github.com/ACCESS-NRI/access-spack-packages.git
-      tag: 2026.11.005
+      tag: b2c455992fdf2c8151db9f5a782f6c0725db767a
       destination: $env/package-repos/access-spack-packages
