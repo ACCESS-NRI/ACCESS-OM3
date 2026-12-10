@@ -105,7 +105,16 @@ spack:
       - cppflags="-DMAXFIELDMETHODS_=600"
     openmpi:
       require:
-      - '@5.0.8 %nvhpc@26.5'
+      - '@5.0.8+cuda %access_nvhpc'
+      externals:
+      # Same install as the 'openmpi@5.0.8+cuda %nvhpc@26.5' external in spack-config, written with the access_nvhpc toolchain
+      - spec: openmpi@5.0.8+cuda %access_nvhpc
+        prefix: /apps/openmpi/5.0.8
+        modules: [openmpi/5.0.8]
+        extra_attributes:
+          environment:
+            prepend_path:
+              CMAKE_PREFIX_PATH: /apps/openmpi/5.0.8/include/nvidia
     fortranxml:
       require:
       - '@4.1.2'
