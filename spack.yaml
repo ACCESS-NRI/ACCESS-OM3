@@ -33,10 +33,10 @@ spack:
       - cflags="-march=sapphirerapids -mtune=sapphirerapids -unroll"
     access-mom6:
       require:
-      - '@2026.11.000'
+      - '@git.3ef8385b57bb1f3b0a6b3bf82a34fba7db60f63d'
       - +mom6_solo
-      - fflags="-march=sapphirerapids -mtune=sapphirerapids -unroll"
-      - cflags="-march=sapphirerapids -mtune=sapphirerapids -unroll"
+      - fflags="-march=sapphirerapids -mtune=sapphirerapids -unroll -mllvm -inline-threshold=2000 -qopt-zmm-usage=high -vec-threshold0"
+      - cflags="-march=sapphirerapids -mtune=sapphirerapids -unroll -mllvm -inline-threshold=2000 -qopt-zmm-usage=high -vec-threshold0"
     access-ww3:
       require:
       - '@2026.03.002'
@@ -58,12 +58,14 @@ spack:
     esmf:
       require:
       - '@8.9.1'
+      - +accessnri
       - fflags="-march=sapphirerapids -mtune=sapphirerapids -unroll -traceback"
       - cflags="-march=sapphirerapids -mtune=sapphirerapids -unroll -fno-omit-frame-pointer"
       - cxxflags="-march=sapphirerapids -mtune=sapphirerapids -unroll -fno-omit-frame-pointer"
     parallelio:
       require:
       - '@2.6.8'
+      - +accessnri
       - fflags="-g -traceback"
       - cflags="-g -fno-omit-frame-pointer"
       - cxxflags="-g -fno-omit-frame-pointer"
@@ -83,7 +85,7 @@ spack:
       - cppflags="-DMAXFIELDMETHODS_=600"
     openmpi:
       require:
-      - '@4.1.7'
+      - '@5.0.8'
     fortranxml:
       require:
       - '@4.1.2'
@@ -111,5 +113,5 @@ spack:
   repos:
     access_spack_packages:
       git: https://github.com/ACCESS-NRI/access-spack-packages.git
-      tag: 2026.11.005
+      tag: 4e641d86e883385d1e840f2296a1214cd21f7fb5
       destination: $env/package-repos/access-spack-packages
