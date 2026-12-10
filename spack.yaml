@@ -16,16 +16,10 @@ spack:
   - _injection: []
   specs:
   - access-om3
-  # Fortran is built with NVHPC 26.5 (MOM6 is offloaded to the GPU); C/C++ are built with oneapi (access_nvhpc)
-  toolchains:
+  # Everything is built with NVHPC; MOM6 is offloaded to the GPU
+  # (this overrides the access_nvhpc toolchain in spack-config, which uses oneapi for C/C++)
+  toolchains::
     access_nvhpc:
-    - spec: '%c=intel-oneapi-compilers'
-      when: '%c'
-    - spec: '%cxx=intel-oneapi-compilers'
-      when: '%cxx'
-    - spec: '%fortran=nvhpc'
-      when: '%fortran'
-    nvhpc_all:
     - spec: '%c=nvhpc@26.5'
       when: '%c'
     - spec: '%cxx=nvhpc@26.5'
@@ -111,21 +105,11 @@ spack:
       - cppflags="-DMAXFIELDMETHODS_=600"
     openmpi:
       require:
-      - '@5.0.8+cuda %access_nvhpc'
-      # Same install as the 'openmpi@5.0.8+cuda %nvhpc@26.5' external in spack-config, but with C/C++ attributed to
-      # oneapi, so that it is compatible with the access_nvhpc toolchain
-      externals:
-      - spec: openmpi@5.0.8+cuda %c=intel-oneapi-compilers@2025.2.0 %cxx=intel-oneapi-compilers@2025.2.0 %fortran=nvhpc@26.5
-        prefix: /apps/openmpi/5.0.8
-        modules: [openmpi/5.0.8]
-        extra_attributes:
-          environment:
-            prepend_path:
-              CMAKE_PREFIX_PATH: /apps/openmpi/5.0.8/include/nvidia
+      - '@5.0.8 %nvhpc@26.5'
     fortranxml:
       require:
       - '@4.1.2'
-      - '%nvhpc_all'
+      - '%access_nvhpc'
     python:
       require:
       - '@3.11.7'   # force spack to use the system python install
