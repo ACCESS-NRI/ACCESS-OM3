@@ -113,5 +113,5 @@ spack:
   repos:
     access_spack_packages:
       git: https://github.com/ACCESS-NRI/access-spack-packages.git
-      tag: 1f23686550b409bb1e212544e3624cf676211a95
+      tag: 7f16d22bb71d21a61885c2fc3b6f53cebc93035b
       destination: $env/package-repos/access-spack-packages
