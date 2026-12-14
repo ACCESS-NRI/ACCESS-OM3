@@ -16,30 +16,18 @@ spack:
   - _injection: []
   specs:
   - access-om3
-  # Everything is built with NVHPC; MOM6 is offloaded to the GPU
-  # (this overrides the access_nvhpc toolchain in spack-config, which uses oneapi for C/C++)
-  toolchains::
-    access_nvhpc:
-    - spec: '%c=nvhpc@26.5'
-      when: '%c'
-    - spec: '%cxx=nvhpc@26.5'
-      when: '%cxx'
-    - spec: '%fortran=nvhpc@26.5'
-      when: '%fortran'
   packages:
     # Main Dependencies
     access3:
       require:
       - '@2026.03.004'
       - configurations=MOM6,MOM6-CICE6
-      - '%access_nvhpc'
       - fflags="-Munroll"
       - cflags="-Munroll"
     access-cice:
       require:
       - '@CICE6.6.3-2026.11.0'
       - io_type=PIO
-      - '%access_nvhpc'
       - fflags="-Munroll"
       - cflags="-Munroll"
     access-mom6:
@@ -47,39 +35,34 @@ spack:
       - '@dev-gpu'
       - +mom6_solo
       - +openmp_offload offload_mem_model=separate offload_cc=70,80,90
-      - '%access_nvhpc'
       - build_type=RelWithDebInfo
       # -O4 avoids an nvfortran crash; it re-enables vectorization and FMA, so these go after it
       - fflags="-Kieee -O4 -Mnofma -Mnovect -mno-fma"
     access3-share:
       require:
       - '@2026.03.004'
-      - '%access_nvhpc'
       - fflags="-Munroll"
       - cflags="-Munroll"
     access-generic-tracers:
       require:
       - '@2026.10.000'
-      - '%access_nvhpc'
       - fflags="-Munroll"
     access-mocsy:
       require:
       - '@2025.07.002'
-      - '%access_nvhpc'
       - fflags="-Munroll"
       - cflags="-Munroll"
     # Other Dependencies
     esmf:
       require:
       - '@8.9.1'
-      - '%access_nvhpc'
       - fflags="-Munroll -traceback"
       - cflags="-Munroll -fno-omit-frame-pointer"
       - cxxflags="-Munroll -fno-omit-frame-pointer"
+      - '%c,cxx,fortran=nvhpc@26.9'
     parallelio:
       require:
       - '@2.6.8'
-      - '%access_nvhpc'
       - fflags="-g -traceback"
       - cflags="-g -fno-omit-frame-pointer"
       - cxxflags="-g -fno-omit-frame-pointer"
@@ -87,18 +70,12 @@ spack:
       require:
       - '@4.9.3'
       - build_system=cmake build_type=RelWithDebInfo
-      - '%access_nvhpc'
-    hdf5:
-      require:
-      - '%access_nvhpc'
     netcdf-fortran:
       require:
       - '@4.6.2'
-      - '%access_nvhpc'
     fms:
       require:
       - '@git.44edc8db82f58b936b1340e491f873768dfc136b=2026.02'
-      - '%access_nvhpc'
       - build_type=Debug
       - fflags="-traceback -mp=gpu -acc=gpu -gpu=mem:separate,cc70,cc80,cc90 -Mnofma -Mnovect -mno-fma -O1"
       - cflags="-O1"
@@ -106,27 +83,21 @@ spack:
     openmpi:
       require:
       - '@5.0.8+cuda %access_nvhpc'
-      externals:
-      # Same install as the 'openmpi@5.0.8+cuda %nvhpc@26.5' external in spack-config, written with the access_nvhpc toolchain
-      - spec: openmpi@5.0.8+cuda %access_nvhpc
-        prefix: /apps/openmpi/5.0.8
-        modules: [openmpi/5.0.8]
-        extra_attributes:
-          environment:
-            prepend_path:
-              CMAKE_PREFIX_PATH: /apps/openmpi/5.0.8/include/nvidia
     fortranxml:
       require:
       - '@4.1.2'
-      - '%access_nvhpc'
     python:
       require:
       - '@3.11.7'   # force spack to use the system python install
-    # Compilers
+    c:
+      prefer:
+      - intel-oneapi-compilers@2025.2.0
+    cxx:
+      prefer:
+      - intel-oneapi-compilers@2025.2.0
     fortran:
       require:
-      - nvhpc@26.5
-
+      - nvhpc@26.9
     all:
       prefer:
       - target=x86_64_v4
@@ -137,5 +108,5 @@ spack:
   repos:
     access_spack_packages:
       git: https://github.com/ACCESS-NRI/access-spack-packages.git
-      tag: 2026.12.001
+      tag: 2026.12.002
       destination: $env/package-repos/access-spack-packages
