@@ -63,7 +63,7 @@ spack:
       - cxxflags="-march=sapphirerapids -mtune=sapphirerapids -unroll -fno-omit-frame-pointer"
     parallelio:
       require:
-      - '@2.6.8'
+      - '@git.pio2_7_0=2.6.10'
       - fflags="-g -traceback"
       - cflags="-g -fno-omit-frame-pointer"
       - cxxflags="-g -fno-omit-frame-pointer"
