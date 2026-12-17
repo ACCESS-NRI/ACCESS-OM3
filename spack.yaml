@@ -76,7 +76,7 @@ spack:
       - '@4.6.2'
     fms:
       require:
-      - '@2026.01.01'
+      - '@git.2026.03=2026.01.01'
       - +yaml
       - fflags="-march=sapphirerapids -mtune=sapphirerapids -unroll"
       - cflags="-march=sapphirerapids -mtune=sapphirerapids -unroll"
