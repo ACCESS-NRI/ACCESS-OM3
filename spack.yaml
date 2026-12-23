@@ -108,6 +108,18 @@ spack:
   view: true
   concretizer:
     unify: true
+  modules:
+    default:
+      tcl:
+        include:
+        - access-om3
+        - access-cice
+        - access-mom6
+        - access-ww3
+        - access3
+        - access3-share
+        - access-generic-tracers
+        - access-mocsy
   repos:
     access_spack_packages:
       git: https://github.com/ACCESS-NRI/access-spack-packages.git
